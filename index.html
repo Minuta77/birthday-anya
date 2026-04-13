@@ -103,6 +103,7 @@
     .nav-btn.nav-mosaic:hover { border-color: var(--rose); color: var(--rose); background: rgba(224,143,168,0.12); }
     .nav-btn.nav-puzzle:hover { border-color: #b39ddb; color: #8d6fbf; background: rgba(179,157,219,0.12); }
     .nav-btn.nav-quiz:hover   { border-color: #7ec8a4; color: #4aab7a; background: rgba(126,200,164,0.12); }
+    .nav-btn.nav-video:hover  { border-color: #f4a261; color: #e07b39; background: rgba(244,162,97,0.12); }
 
     main { position: relative; z-index: 10; padding-top: 90px; }
 
@@ -258,6 +259,11 @@
       --card-color:  #7ec8a4;
       --card-shadow: rgba(126,200,164,0.2);
       --card-glow:   linear-gradient(135deg, rgba(126,200,164,0.08), transparent 60%);
+    }
+    .card-video {
+      --card-color:  #f4a261;
+      --card-shadow: rgba(244,162,97,0.2);
+      --card-glow:   linear-gradient(135deg, rgba(244,162,97,0.08), transparent 60%);
     }
 
     .card-icon-wrap {
@@ -459,6 +465,10 @@
       <span class="nav-icon">❓</span>
       <span class="nav-label">Квиз</span>
     </a>
+  <a href="https://drive.google.com/file/d/1Yud3YK1HonlenlZQIV_U5T9-MM6jgRQc/view" target="_blank" class="nav-btn nav-video">
+      <span class="nav-icon">🎬</span>
+      <span class="nav-label">Видео</span>
+    </a>
   </div>
 </nav>
 
@@ -475,7 +485,7 @@
   </section>
 
   <section class="cards-section" id="games">
-    <p class="section-label">🎁 Три подарка для тебя</p>
+    <p class="section-label">🎁 Четыре подарка для тебя</p>
 
     <div class="cards-grid">
 
@@ -501,6 +511,14 @@
         <span class="card-tag">Фото-квиз</span>
         <h2 class="card-title">Где это снято?</h2>
         <span class="card-cta">Начать <span class="arrow">→</span></span>
+      </a>
+
+  <a class="card card-video" href="https://drive.google.com/file/d/1Yud3YK1HonlenlZQIV_U5T9-MM6jgRQc/view" target="_blank">
+        <div class="card-deco"></div>
+        <div class="card-icon-wrap">🎬</div>
+        <span class="card-tag">Видео-машап</span>
+        <h2 class="card-title">Наш фильм</h2>
+        <span class="card-cta">Смотреть <span class="arrow">→</span></span>
       </a>
 
     </div>
