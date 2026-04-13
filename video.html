@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Наш фильм 🎬 — Аня 39</title>
+  <title>🎬 Birthday Mashup</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -50,24 +50,6 @@
     .topbar-sub {
       margin-left: auto;
       font-size: .82rem;
-      color: #9985cc;
-    }
-
-    /* ── HERO TEXT ── */
-    .hero-text {
-      text-align: center;
-      padding: 2rem 1rem 1rem;
-    }
-    .hero-text h1 {
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
-      background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: .5rem;
-    }
-    .hero-text p {
-      font-size: .95rem;
       color: #9985cc;
     }
 
@@ -139,14 +121,9 @@
 <body>
 
   <div class="topbar">
-    <a href="index.html" class="back-btn">← Назад</a>
-    <span class="topbar-title">🎬 Наш фильм</span>
-    <span class="topbar-sub">С Днём Рождения, Аня! 🎂</span>
-  </div>
-
-  <div class="hero-text">
-    <h1>Наш фильм ✨</h1>
-    <p>Лучшие моменты вместе — 3 минуты, которые стоило прожить</p>
+    <a href="index.html" class="back-btn">← Back</a>
+    <span class="topbar-title">🎬 Birthday Mashup</span>
+    <span class="topbar-sub">🎂</span>
   </div>
 
   <div class="video-wrap">
@@ -158,18 +135,17 @@
       poster=""
     >
       <source src="birthday_mashup_v3.mp4" type="video/mp4">
-      Твой браузер не поддерживает видео.
     </video>
   </div>
 
   <div class="controls">
-    <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Полный экран</button>
-    <a class="ctrl-btn primary" href="birthday_mashup_v3.mp4" download="birthday_mashup_v3.mp4">⬇ Скачать видео</a>
-    <a class="ctrl-btn" href="index.html">🏠 На главную</a>
+    <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <a class="ctrl-btn primary" href="birthday_mashup_v3.mp4" download="birthday_mashup_v3.mp4">⬇ Download</a>
+    <a class="ctrl-btn" href="index.html">🏠 Home</a>
   </div>
 
   <footer>
-    С любовью <span>♥</span> &nbsp;·&nbsp; 2026
+    ♥ &nbsp;·&nbsp; 2026
   </footer>
 
   <script>
@@ -177,7 +153,7 @@
       const video = document.getElementById('mainVideo');
       if (!document.fullscreenElement) {
         video.requestFullscreen().catch(err => {
-          alert('Ошибка: ' + err.message);
+          alert('Error: ' + err.message);
         });
       } else {
         document.exitFullscreen();
