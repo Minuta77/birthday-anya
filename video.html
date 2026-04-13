@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наш фильм 🎬 — Аня 39</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0b1a;
+      color: #e0d7ff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .45rem 1rem;
+      border-radius: 2rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #c9b8ff;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: background .2s, color .2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.13); color: #fff; }
+    .topbar-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e0d7ff;
+      letter-spacing: .02em;
+    }
+    .topbar-sub {
+      margin-left: auto;
+      font-size: .82rem;
+      color: #9985cc;
+    }
+
+    /* ── HERO TEXT ── */
+    .hero-text {
+      text-align: center;
+      padding: 2rem 1rem 1rem;
+    }
+    .hero-text h1 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      background: linear-gradient(135deg, #c084fc, #f472b6, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .5rem;
+    }
+    .hero-text p {
+      font-size: .95rem;
+      color: #9985cc;
+    }
+
+    /* ── VIDEO WRAP (landscape / 16:9) ── */
+    .video-wrap {
+      width: min(96vw, 1100px);
+      margin: 1.5rem auto 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(192,132,252,.2),
+        0 8px 40px rgba(0,0,0,.6),
+        0 0 80px rgba(192,132,252,.08);
+      background: #000;
+      aspect-ratio: 16/9;
+      position: relative;
+    }
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ── CONTROLS ROW ── */
+    .controls {
+      width: min(96vw, 1100px);
+      margin: 1rem auto;
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .55rem 1.2rem;
+      border-radius: 2rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #c9b8ff;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      text-decoration: none;
+    }
+    .ctrl-btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    .ctrl-btn.primary:hover { opacity: .9; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: auto;
+      padding: 2rem 1rem 1.5rem;
+      text-align: center;
+      font-size: .8rem;
+      color: #5a4d7a;
+    }
+    footer span { color: #f472b6; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="back-btn">← Назад</a>
+    <span class="topbar-title">🎬 Наш фильм</span>
+    <span class="topbar-sub">С Днём Рождения, Аня! 🎂</span>
+  </div>
+
+  <div class="hero-text">
+    <h1>Наш фильм ✨</h1>
+    <p>Лучшие моменты вместе — 3 минуты, которые стоило прожить</p>
+  </div>
+
+  <div class="video-wrap">
+    <video
+      id="mainVideo"
+      controls
+      preload="metadata"
+      playsinline
+      poster=""
+    >
+      <source src="birthday_mashup_v3.mp4" type="video/mp4">
+      Твой браузер не поддерживает видео.
+    </video>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleFullscreen()">⛶ Полный экран</button>
+    <a class="ctrl-btn primary" href="birthday_mashup_v3.mp4" download="birthday_mashup_v3.mp4">⬇ Скачать видео</a>
+    <a class="ctrl-btn" href="index.html">🏠 На главную</a>
+  </div>
+
+  <footer>
+    С любовью <span>♥</span> &nbsp;·&nbsp; 2026
+  </footer>
+
+  <script>
+    function toggleFullscreen() {
+      const video = document.getElementById('mainVideo');
+      if (!document.fullscreenElement) {
+        video.requestFullscreen().catch(err => {
+          alert('Ошибка: ' + err.message);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  </script>
+
+</body>
+</html>
